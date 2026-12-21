@@ -1,0 +1,10 @@
+.pio
+.vscode/*
+!.vscode/extensions.json
+
+# local WiFi credentials and OTA password
+secrets.ini
+
+# old tcMenu code (contains hardcoded credentials) and local tools
+_legacy/
+MP3-YouTube_Converter/
