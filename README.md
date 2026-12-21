@@ -29,6 +29,7 @@ An underwater MP3 player for long decompression stops. The electronics sit in a 
 * **Buttons:** two piezo pulse switches (MOVE, SELECT)
 * **Power:** one 18650 Li-ion cell
 * **Bezel:** 3D-printable display bezel in `bezel-renders/` (`DecoPlayer-Bezel.3mf`)
+* **Speaker pod:** 3D model and STEP file in [`uw-headphone/`](uw-headphone/README.md). Its speaker hole pattern was inspired by the iDive300 speaker
 
 ## Building
 
