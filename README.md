@@ -100,3 +100,12 @@ The page lets you upload MP3s (several at once, with progress), delete files, an
 3. The player shows progress, verifies the image and restarts. A failed update leaves the old firmware in place.
 
 Board addresses (`ota_host`, `ota_host_proto`) and the update password are in `secrets.ini`. Reserve the addresses in the router (DHCP reservation) so they don't change.
+
+## Future enhancements
+
+1. **Display with backlight control.** The GMT020-02 fitted has no BLK pin: its backlight runs straight off VCC, so software can't dim it or turn it off. The workaround is an S8050 transistor and two resistors switching the display's GND from IO32. The display shares SCK and MOSI with the SD card, so its power can only be cut in deep sleep. With the power cut during playback, the unpowered display would load the SD card's lines and stop playback. A display with a BLK pin would be driven straight from IO32 (PWM), remove the transistor circuit and bring back brightness control (`TFT_POWER_SWITCH = false`).
+2. **Backlight off when the screen times out during playback.** Today the screen blanks but the backlight stays lit while audio plays. Comes with item 1, or by moving the display to its own SPI pins.
+3. **Full power-off after 3 hours without a button press.** Today the player only sleeps after 10 minutes idle when nothing is playing. Left playing, it runs until the battery is flat.
+4. **Low-battery cut-off at 3.0 V** (now 3.30 V). Test on the bench first: below about 3.4 V the board's regulator can't hold 3.3 V, and the ESP32-WROVER's PSRAM needs at least 3.0 V.
+5. **Use "ENTER" for the right-hand button throughout the code.** The screen already says ENTER. The code, web page, README and serial log still say SELECT (`Button::Select`, `PIN_BTN_SELECT`).
+6. **Faster WiFi transfer** (about 300 KB/s at best). The Arduino web server parses uploads one byte at a time and waits on a stalled link with no time limit. Options: raw HTTP PUT streamed to the card, or an async web server, larger write buffers, a faster SD clock, and keeping the antenna end clear of metal in the housing.
